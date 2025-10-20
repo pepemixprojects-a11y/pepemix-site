@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pepe Mix — Outdoor Living & Landscaping</title>
+<style>
+:root{
+  --ink:#0f172a;
+  --muted:#475569;
+  --line:#e2e8f0;
+  --accent:#16a34a;
+  --accent-bg:#ecfdf5;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  color:var(--ink);
+  background:#ffffff;
+}
+a{color:inherit;text-decoration:none}
+.container{max-width:1000px;margin:0 auto;padding:0 18px}
+.header{
+  position:sticky;top:0;background:#ffffffcc;backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.header .in{height:64px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{height:28px;border-radius:6px}
+.brand h1{font-size:18px;margin:0;font-weight:800}
+.nav a{margin-left:14px;font-weight:600;color:#064e3b}
+.hero{
+  padding:72px 0;
+  border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,#ecfdf5 0%,#fff 80%);
+}
+.hero h2{font-size:36px;margin:0 0 8px;color:#064e3b}
+.hero p{margin:0 0 16px;color:var(--muted)}
+.btn{
+  display:inline-block;padding:10px 16px;
+  border:1px solid var(--accent);
+  border-radius:10px;
+  color:#064e3b;
+  background:var(--accent-bg);
+  font-weight:700;
+}
+.btn:hover{background:#d1fae5}
+.section{padding:56px 0}
+h3{margin:0 0 16px;color:#064e3b}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.card{
+  border:1px solid var(--line);
+  border-radius:12px;
+  overflow:hidden;
+  background:#fff;
+  transition:transform .2s, box-shadow .2s;
+}
+.card:hover{
+  transform:translateY(-3px);
+  box-shadow:0 6px 14px rgba(22,163,74,.1);
+}
+.card img{width:100%;height:180px;object-fit:cover}
+.card .b{padding:12px}
+.muted{color:var(--muted)}
+.footer{
+  text-align:center;padding:24px 0;
+  border-top:1px solid var(--line);
+  color:var(--muted);
+  background:#ecfdf5;
+}
+.kicker{
+  color:#065f46;font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;font-size:12px;margin-bottom:6px;
+}
+</style></head>
+<body>
+<header class="header"><div class="container in">
+  <div class="brand"><img src="https://upload.wikimedia.org/wikipedia/commons/3/3f/Placeholder_view_vector.svg" alt="logo"><h1>Pepe Mix Outdoor Living</h1></div>
+  <nav class="nav"><a href="#work">Work</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
+</div></header>
+<section class="hero"><div class="container">
+  <h2>Outdoor spaces built to last.</h2>
+  <p>Patios • Turf • Stonework • Flower Beds • Drainage • Lighting — Rockwall, TX.</p>
+  <a class="btn" href="#contact">Get a Free Estimate</a>
+</div></section>
+<section id="work" class="section"><div class="container">
+  <div class="kicker">Portfolio</div><h3>Recent Work</h3>
+  <div id="gallery" class="grid"></div>
+</div></section>
+<section id="services" class="section" style="background:#f0fdf4;border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="container">
+  <div class="kicker">What We Do</div><h3>Services</h3>
+  <div id="services-list" class="grid"></div>
+</div></section>
+<section id="contact" class="section"><div class="container">
+  <div class="kicker">Start Your Project</div><h3>Contact</h3>
+  <p class="muted"><strong>Phone:</strong> <a href="tel:+14694120679">469-412-0679</a> • <strong>Email:</strong> <a href="mailto:pepemixprojects@gmail.com">pepemixprojects@gmail.com</a></p>
+</div></section>
+<footer class="footer">© <span id="year"></span> Pepe Mix Outdoor Living & Landscaping</footer>
+<script>
+const projects=[
+  {title:"Patio & Fire Pit – Rockwall, TX",image:"https://images.unsplash.com/photo-1600585154340-1e4ce9a3f24d?q=80&w=1600&auto=format&fit=crop",desc:"Flagstone patio with circular fire pit using grey Austin stone."},
+  {title:"Flower Bed Refresh – Heath, TX",image:"https://images.unsplash.com/photo-1518730518541-b659438a5e4c?q=80&w=1600&auto=format&fit=crop",desc:"New shrubs, seasonal color, and fresh mulch."},
+  {title:"Sod Installation – Fate, TX",image:"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?q=80&w=1600&auto=format&fit=crop",desc:"Leveling, topsoil prep, and fresh Bermuda."}
+];
+const services=[
+  {name:"Turf & Landscape Projects",desc:"Artificial turf installs and full landscape redesigns."},
+  {name:"Stonework & Masonry",desc:"Grey Austin stone, retaining walls, steps, edging."},
+  {name:"Design & Build",desc:"Patios, pergolas, outdoor kitchens, and fire pits."},
+  {name:"Drainage Solutions",desc:"French drains, grading, downspout extensions."},
+  {name:"Flower Beds & Planting",desc:"Bed design, shrubs, seasonal color, trees."},
+  {name:"Landscape Lighting",desc:"Low-voltage pathway and accent lighting."}
+];
+function el(t,c,txt){const x=document.createElement(t);if(c)x.className=c;if(txt)x.textContent=txt;return x;}
+(function(){
+  document.getElementById('year').textContent=new Date().getFullYear();
+  const g=document.getElementById('gallery');
+  projects.forEach(p=>{
+    const c=el('article','card');
+    const i=new Image();i.src=p.image;i.alt=p.title;i.loading='lazy';
+    const b=el('div','b');
+    b.appendChild(el('h4','',p.title));
+    b.appendChild(el('p','muted',p.desc||''));
+    c.appendChild(i);c.appendChild(b);
+    g.appendChild(c);
+  });
+  const s=document.getElementById('services-list');
+  services.forEach(v=>{
+    const c=el('article','card');
+    const b=el('div','b');
+    b.appendChild(el('h4','',v.name));
+    b.appendChild(el('p','muted',v.desc||''));
+    c.appendChild(b);s.appendChild(c);
+  });
+})();
+</script>
+</body></html>
